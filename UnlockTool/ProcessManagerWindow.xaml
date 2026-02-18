@@ -1,0 +1,119 @@
+<Window x:Class="UnlockTool.ProcessManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Process Hacker" Height="720" Width="1100"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource TextBrush}"
+        ResizeMode="CanResizeWithGrip">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Process Hacker" FontSize="24" FontWeight="Bold" 
+                   Foreground="{StaticResource AccentBrush}" Margin="0,0,0,16"/>
+
+        <TabControl Grid.Row="1">
+            <!-- Processes -->
+            <TabItem Header="Processes">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="400"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TreeView x:Name="tvProcesses" Margin="0,0,8,0" Background="#111111">
+                        <TreeView.ItemTemplate>
+                            <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="SemiBold" Margin="6,4" FontSize="14"/>
+                                    <TextBlock Text="{Binding Pid}" Foreground="#AAAAAA" Margin="12,4" FontSize="13"/>
+                                    <TextBlock Text="{Binding Status}" Foreground="#AAAAAA" Margin="12,4" FontSize="13"/>
+                                </StackPanel>
+                            </HierarchicalDataTemplate>
+                        </TreeView.ItemTemplate>
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Status}" Value="Running">
+                                        <Setter Property="Foreground" Value="#00FF7F"/>
+                                        <!-- Светло-зелёный -->
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="Not Responding">
+                                        <Setter Property="Foreground" Value="#FFD700"/>
+                                        <!-- Золотисто-жёлтый -->
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="Suspended">
+                                        <Setter Property="Foreground" Value="#A9A9A9"/>
+                                        <!-- Серый -->
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                    </TreeView>
+
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                        <TextBlock Text="Информация о процессе" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="txtProcessDetails" Text="Выберите процесс в дереве" TextWrapping="Wrap" Margin="0,0,0,16" FontSize="14"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Завершить процесс" Width="180" Click="BtnKillProcess_Click"/>
+                            <Button Content="Обновить дерево" Width="180" Margin="12,0,0,0" Click="BtnRefreshTree_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Services -->
+            <TabItem Header="Services">
+                <DataGrid x:Name="dgServices" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Имя службы" Binding="{Binding ServiceName}" Width="250"/>
+                        <DataGridTextColumn Header="Отображаемое имя" Binding="{Binding DisplayName}" Width="*"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                        <DataGridTextColumn Header="Тип запуска" Binding="{Binding StartType}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Network (демо, можно расширить) -->
+            <TabItem Header="Network">
+                <DataGrid x:Name="dgNetwork" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Процесс" Binding="{Binding ProcessName}" Width="200"/>
+                        <DataGridTextColumn Header="Локальный адрес" Binding="{Binding LocalAddress}" Width="140"/>
+                        <DataGridTextColumn Header="Удалённый адрес" Binding="{Binding RemoteAddress}" Width="140"/>
+                        <DataGridTextColumn Header="Состояние" Binding="{Binding State}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Disk (демо) -->
+            <TabItem Header="Disk">
+                <DataGrid x:Name="dgDisk" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Процесс" Binding="{Binding ProcessName}" Width="200"/>
+                        <DataGridTextColumn Header="Файл" Binding="{Binding FilePath}" Width="*"/>
+                        <DataGridTextColumn Header="Операция" Binding="{Binding Operation}" Width="140"/>
+                        <DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <!-- Logs -->
+            <TabItem Header="Logs">
+                <TextBox x:Name="txtLogs" IsReadOnly="True" VerticalScrollBarVisibility="Auto" 
+                         Background="#111111" Foreground="#A0FFA0" FontFamily="Consolas" Padding="8"/>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Button Content="Обновить всё" Width="180" Click="BtnRefreshAll_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

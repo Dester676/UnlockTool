@@ -1,0 +1,32 @@
+<Window x:Class="UnlockTool.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="UnlockTool" Height="380" Width="620"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen" Topmost="True"
+        Icon="pack://application:,,,/UnlockTool.ico">
+	<!-- ← иконка здесь -->
+
+	<Grid Background="#0A0A0A">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<TextBlock x:Name="txtUnlockTool"
+                   Text="UnlockTool"
+                   FontSize="72"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource AccentBrush}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   Opacity="0">
+			<TextBlock.Effect>
+				<DropShadowEffect Color="#00BFA5" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+			</TextBlock.Effect>
+		</TextBlock>
+
+		<ProgressBar Grid.Row="1" Height="4" Margin="80,0,80,40"
+                     IsIndeterminate="True" Foreground="{StaticResource AccentBrush}"
+                     BorderThickness="0"/>
+	</Grid>
+</Window>

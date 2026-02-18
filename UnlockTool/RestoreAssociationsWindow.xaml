@@ -1,0 +1,42 @@
+<Window x:Class="UnlockTool.RestoreAssociationsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Restoring associations" Height="520" Width="780"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}"
+        Foreground="{StaticResource TextBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Files with modified extensions" FontSize="18" FontWeight="Bold" 
+                   Foreground="{StaticResource AccentBrush}" Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,12">
+            <ProgressBar x:Name="pbScan" Width="200" Height="20" IsIndeterminate="True" Visibility="Collapsed"/>
+            <TextBlock x:Name="txtStatus" Text="Ready to scan" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" x:Name="dgFiles" AutoGenerateColumns="False" IsReadOnly="False">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="select" Binding="{Binding Selected}" Width="60"/>
+                <DataGridTextColumn Header="File name" Binding="{Binding FileName}" Width="200"/>
+                <DataGridTextColumn Header="Current expansion" Binding="{Binding CurrentExtension}" Width="140"/>
+                <DataGridTextColumn Header="Original extension" Binding="{Binding OriginalExtension}" Width="160"/>
+                <DataGridTextColumn Header="Path" Binding="{Binding FullPath}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Button Content="Scan Desktop" Width="180" Click="BtnScanDesktop_Click"/>
+            <Button Content="Scan drive C:" Width="180" Margin="12,0,0,0" Click="BtnScanDriveC_Click"/>
+            <Button Content="Restore selected" Width="180" Margin="12,0,0,0" Click="BtnRestoreSelected_Click"/>
+            <Button Content="Restore everything" Width="180" Margin="12,0,0,0" Click="BtnRestoreAll_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
